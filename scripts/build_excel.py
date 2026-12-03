@@ -8,7 +8,7 @@ import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-BASE = pathlib.Path(r"C:\Users\xzywxq070628\.gemini\antigravity\scratch\sc-resilience-ai-review")
+BASE = pathlib.Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
 OUT = BASE / "outputs"
 sys.path.insert(0, str(BASE / "scripts"))

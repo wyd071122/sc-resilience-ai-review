@@ -17,7 +17,7 @@ from scipy.spatial import ConvexHull
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-BASE = pathlib.Path(r"C:\Users\xzywxq070628\.gemini\antigravity\scratch\sc-resilience-ai-review")
+BASE = pathlib.Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
 OUT_CS = BASE / "outputs" / "04_CiteSpace图谱"
 OUT_CS.mkdir(parents=True, exist_ok=True)
@@ -202,7 +202,7 @@ def export_wos_file(papers: list[dict], cited_meta: dict):
     guide = """# CiteSpace 导入与出图使用说明
 
 ## 1. 数据文件说明
-- 已为您生成标准 Web of Science (Plain Text) 格式文献集：[`download_50_wos.txt`](file:///C:/Users/xzywxq070628/.gemini/antigravity/scratch/sc-resilience-ai-review/outputs/04_CiteSpace图谱/download_50_wos.txt)
+- 已为您生成标准 Web of Science (Plain Text) 格式文献集：[`download_50_wos.txt`](./download_50_wos.txt)
 - 包含严格筛选后的全部 **50 篇核心文献（`[S01]`–`[S50]`）**，含完整作者（AU/AF）、标题（TI）、期刊（SO）、关键词（DE/ID）、摘要（AB）、引文记录（CR，已对接 OpenAlex 高频共被引元数据）、被引次数（TC）、年份（PY）及 DOI（DI）。
 
 ## 2. CiteSpace 6.x 导入步骤

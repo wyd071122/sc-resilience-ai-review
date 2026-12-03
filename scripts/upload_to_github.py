@@ -7,7 +7,7 @@ import time
 import urllib.error
 import urllib.request
 
-BASE = pathlib.Path(r"C:\Users\xzywxq070628\.gemini\antigravity\scratch\sc-resilience-ai-review")
+BASE = pathlib.Path(__file__).resolve().parent.parent
 REPO_NAME = "sc-resilience-ai-review"
 REPO_DESC = "Supply Chain Resilience + AI/Big Data Literature Review (50 Core Papers [S01-S50], Excel Matrix, 4-Col Synthesis, 3-Page Review & CiteSpace Maps)"
 

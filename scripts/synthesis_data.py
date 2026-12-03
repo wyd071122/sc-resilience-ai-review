@@ -1,7 +1,7 @@
 import json
 import pathlib
 
-BASE = pathlib.Path(r"C:\Users\xzywxq070628\.gemini\antigravity\scratch\sc-resilience-ai-review")
+BASE = pathlib.Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
 
 # Canonical 6-Theme 4-Column Synthesis Table + Freshman RQ Mapping
