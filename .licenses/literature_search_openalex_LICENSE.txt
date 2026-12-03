@@ -1,0 +1,1 @@
+﻿OpenAlex terms of use: https://help.openalex.org/ - Always check the license of retrieved papers for any restrictions. Timestamp: 2026-12-03T12:58:55+08:00
