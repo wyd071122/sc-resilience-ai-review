@@ -171,7 +171,7 @@ def main():
         ("初筛进入题录与摘要评估", prisma["records_screened"], f"{prisma['records_screened']/prisma['raw_total']*100:.1f}%", "进入人工与规则复合筛选"),
         ("剔除：元数据或摘要缺失", prisma["excluded_missing_metadata_or_abstract"], f"{prisma['excluded_missing_metadata_or_abstract']/prisma['records_screened']*100:.1f}%", "无DOI、无期刊名或无完整英文摘要（<45词）"),
         ("剔除：非目标刊物/会议/勘误", prisma["excluded_non_target_venue_or_type"], f"{prisma['excluded_non_target_venue_or_type']/prisma['records_screened']*100:.1f}%", "会议论文集、非同行评审或低质开源期刊"),
-        ("剔除：偏离核心主题", prisma["excluded_off_topic"], f"{prisma['excluded_off_topic']/prisma['records_screened']*100:.1f}%", "如LLM软件供应链、纯人权映射等非物理/商贸SCM韧性主题"),
+        ("剔除：偏离核心主题", prisma["excluded_off_topic"], f"{prisma['excluded_off_topic']/prisma['records_screened']*100:.1f}%", "如LLM软件供应链、纯人权映射等非实体/商业供应链管理韧性主题"),
         ("合格候选池（Eligible Pool）", prisma["eligible_pool"], f"{prisma['eligible_pool']/prisma['records_screened']*100:.1f}%", "按 T1–T6 子主题与早/中/近期分层择优"),
         ("最终纳入核心证据矩阵", prisma["final_included"], f"{prisma['final_included']/prisma['records_screened']*100:.1f}%", "严格编号 [S01]–[S50]，均已逐篇通读摘要编码"),
     ]
@@ -260,7 +260,7 @@ def main():
         ("代表文献群（严格来自[S01–S50]）", 34),
         ("核心研究进展与共识", 48),
         ("研究局限与未解空白（标注[Sxx]）", 48),
-        ("面向商贸大数据的延伸研究切入点", 42),
+        ("数据驱动与算法延伸研究切入点", 42),
     ]
     ws3.row_dimensions[1].height = 30
     for ci, (t, w) in enumerate(cols3, 1):
@@ -292,7 +292,7 @@ def main():
 
     r += 1
     ws3.merge_cells(start_row=r, start_column=1, end_row=r, end_column=5)
-    sec = ws3.cell(r, 1, "附表：基于商贸大数据与智能算法的 4 项延伸研究设计（RQ1–RQ4）")
+    sec = ws3.cell(r, 1, "附表：基于数据驱动与智能算法的 4 项延伸研究设计（RQ1–RQ4）")
     sec.font = Font(name="Microsoft YaHei", size=10.5, bold=True, color="FFFFFF")
     sec.fill = PatternFill("solid", fgColor=SUB_NAVY)
     sec.alignment = Alignment(horizontal="left", vertical="center")
