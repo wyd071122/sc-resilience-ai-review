@@ -94,7 +94,7 @@ def main():
         ws1 = wb["50篇核心文献证据矩阵"]
         if ws1.max_row != 51:
             errors.append(f"Expected 51 rows in Sheet 1, got {ws1.max_row}")
-        ws3 = wb["主题综合四栏与大一选题映射"]
+        ws3 = wb["主题综合四栏与延伸研究问题"]
         for row in ws3.iter_rows(min_row=2, values_only=True):
             for val in row:
                 if val:

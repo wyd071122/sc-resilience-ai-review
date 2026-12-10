@@ -252,15 +252,15 @@ def main():
         r += 1
 
     # ==========================================================
-    # Sheet 3: 主题综合四栏与大一选题映射
+    # Sheet 3: 主题综合四栏与延伸研究问题
     # ==========================================================
-    ws3 = wb.create_sheet("主题综合四栏与大一选题映射")
+    ws3 = wb.create_sheet("主题综合四栏与延伸研究问题")
     cols3 = [
         ("研究子主题", 24),
         ("代表文献群（严格来自[S01–S50]）", 34),
-        ("当前已有进展（大家在做什么）", 48),
-        ("未完成之处与空白（标注[Sxx]）", 48),
-        ("大一商贸大数据专业可切入小研究问题", 42),
+        ("核心研究进展与共识", 48),
+        ("研究局限与未解空白（标注[Sxx]）", 48),
+        ("面向商贸大数据的延伸研究切入点", 42),
     ]
     ws3.row_dimensions[1].height = 30
     for ci, (t, w) in enumerate(cols3, 1):
@@ -292,14 +292,14 @@ def main():
 
     r += 1
     ws3.merge_cells(start_row=r, start_column=1, end_row=r, end_column=5)
-    sec = ws3.cell(r, 1, "附表：面向大一商贸大数据专业（偏 AI/算法落地）的 4 个可切入小研究问题详表")
+    sec = ws3.cell(r, 1, "附表：基于商贸大数据与智能算法的 4 项延伸研究设计（RQ1–RQ4）")
     sec.font = Font(name="Microsoft YaHei", size=10.5, bold=True, color="FFFFFF")
     sec.fill = PatternFill("solid", fgColor=SUB_NAVY)
     sec.alignment = Alignment(horizontal="left", vertical="center")
     ws3.row_dimensions[r].height = 24
     r += 1
 
-    rq_headers = ["问题编号与名称", "对应缺口与支撑文献[Sxx]", "核心研究问题（RQ）", "公开数据集与技术栈", "MVP 实验步骤与适用场景"]
+    rq_headers = ["研究问题编号与方向", "对应空白与支撑文献[Sxx]", "核心研究问题（RQ）", "公开数据集与技术框架", "实验设计与预期边际贡献"]
     for ci, h in enumerate(rq_headers, 1):
         c = ws3.cell(r, ci, h)
         c.font = subhdr_font
@@ -314,7 +314,7 @@ def main():
         c2 = f"跨主题缺口 {rq['gap_ref']}\n支撑文献：[{', '.join(rq['target_gaps'])}]"
         c3 = rq["research_question"]
         c4 = f"数据集：{rq['dataset']}\n技术栈：{rq['tech_stack']}"
-        c5 = f"实验步骤：{rq['mvp_steps']}\n适用场景：{rq['venue_fit']}"
+        c5 = f"实验设计：{rq['mvp_steps']}\n{rq['venue_fit']}"
         vals = [c1, c2, c3, c4, c5]
         fill_use = alt_fill if idx % 2 == 1 else white_fill
         for ci, v in enumerate(vals, 1):
